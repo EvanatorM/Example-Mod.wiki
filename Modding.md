@@ -1,0 +1,1 @@
+This shows how to mod Minecraft in Forge 1.19.2.
