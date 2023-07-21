@@ -1,0 +1,38 @@
+Create a file called ModVillagers. Here's what it should look like:
+`
+public class ModVillagers
+{
+    public static final DeferredRegister<PoiType> POI_TYPES =
+            DeferredRegister.create(ForgeRegistries.POI_TYPES, WeSuckAtMinecraft.MODID);
+    public static final DeferredRegister<VillagerProfession> VILLAGER_PROFESSIONS =
+            DeferredRegister.create(ForgeRegistries.VILLAGER_PROFESSIONS, WeSuckAtMinecraft.MODID);
+
+    public static final RegistryObject<PoiType> RUBY_BLOCK_POI = POI_TYPES.register("ruby_block_poi",
+            () -> new PoiType(ImmutableSet.copyOf(ModBlocks.RUBY_BLOCK.get().getStateDefinition().getPossibleStates()),
+                    1, 1));
+
+    public static final RegistryObject<VillagerProfession> RUBY_TRADER = VILLAGER_PROFESSIONS.register("ruby_trader",
+            () -> new VillagerProfession("ruby_trader", x -> x.get() == RUBY_BLOCK_POI.get(),
+                    x -> x.get() == RUBY_BLOCK_POI.get(), ImmutableSet.of(), ImmutableSet.of(),
+                    SoundEvents.VILLAGER_WORK_ARMORER));
+
+    public static void registerPOIs()
+    {
+        try
+        {
+            ObfuscationReflectionHelper.findMethod(PoiType.class,
+                    "registerBlockStates", PoiType.class).invoke(null, RUBY_BLOCK_POI.get());
+        }
+        catch (InvocationTargetException | IllegalAccessException exception)
+        {
+            exception.printStackTrace();
+        }
+    }
+
+    public static void register(IEventBus eventBus)
+    {
+        POI_TYPES.register(eventBus);
+        VILLAGER_PROFESSIONS.register(eventBus);
+    }
+}
+`
